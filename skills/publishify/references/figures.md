@@ -18,14 +18,22 @@ Use the examples below as design precedents, not templates to copy blindly. Appl
    - If the user has said which chart type they prefer, use it.
    - Order categories meaningfully: by value, or in a logical order such as condition or model size. Avoid alphabetical order unless it is the logical order.
    - If more than about 4 series overlap, use small multiples (facets).
+   - **One plot, not a composite.** Lay out small multiples as one faceted plot (rows × columns), not as separate plots stacked together. Stacked plots repeat the y-axis title, the strip titles and the category labels. Name each row with its strip label instead of a/b panel tags, and refer to rows in the caption ("top row: ...").
+   - **Shared scale for the same unit.** When every panel plots the same quantity, share the y-scale, even if one row then looks emptier. Free scales make equal heights mean unequal effects and hide real differences between rows.
    - When readers compare the same categories across many panels, put the categories on an axis rather than in a legend.
 4. **Apply the design and colour rules below.** Give the figure a visual hierarchy: one clear entry point (the section titles and the data), and context that recedes. Rank emphasis as: section titles, then the data, then reference lines, then gridlines.
    - Remove ink that carries no data: the panel border, the grey background, minor gridlines.
    - Keep faint major gridlines only if readers need to read off values.
-   - Keep short, outward tick marks on axes that have a numeric scale.
-   - Centre facet (strip) titles and drop the strip background. Make top-level strip titles that act as section headers bold (for example "Big Five" | "Mental health"). With many small panels (more than about 6), keep them plain: bolding every panel is noise.
+   - Keep short, outward tick marks on axes that have a numeric scale, unless faint gridlines already carry that scale.
+   - Use enough breaks to read values off: on a correlation-type scale, a break every 0.1 (the default of 0.2 is too coarse).
+   - Keep axis titles short ("Δr vs. most-recent 200 words") and put the full definition in the caption.
+   - Centre facet (strip) titles and give strips a very light grey fill (`#f5f5f5`, no border), never darker than `#ebebeb`. The fill groups each title with its panels and barely registers. Split long row-strip labels over two lines so they fit when rotated. Make top-level strip titles that act as section headers bold (for example "Big Five" | "Mental health"). With many small panels (more than about 6), keep them plain: bolding every panel is noise.
    - Draw reference lines that span a whole panel (chance level, a threshold, a mean in a histogram) in mid-grey (`#8C8C8C`), dashed. Never black: black outranks the data. Keep any zero line thin, and draw it only where values can cross zero.
-   - **Facet axes:** facets are separate panels, each with its own axis ticks and labels, so every panel can be read on its own (in a paper or one at a time on a slide). When panels show the same quantity, fix identical limits and breaks across them, so the repeated labels don't hide a changed scale. Never leave a bare axis line without ticks.
+   - **Facet axes:** when panels share a scale, show it once.
+     - Draw the y-axis line and tick labels on the left column only. The faint gridlines carry the scale into the other columns, so skip y tick marks.
+     - Put x tick marks only under the bottom row, where the category labels are.
+     - Draw an x-axis line in every panel, as its baseline.
+     - Give each panel its own tick labels only when panels will be read separately (for example, split onto slides). Then fix identical limits and breaks across them, so the repeated labels don't hide a changed scale.
 5. **Render and inspect the figure** when tools are available.
 6. **Deliver** the figure or the reproducible code the user asked for.
 
@@ -118,7 +126,10 @@ Follow the colour guidance in Chapter 8: https://socviz.co/refineplots.html
 - **Show uncertainty consistently.**
   - If some series have intervals and others don't, an interval on only some of them looks like a difference in precision that isn't there.
   - Show intervals for all series or for none, and say in the caption or notes where the missing ones come from or why there are none.
+  - Exception, only when the user asks: intervals shown only where they exclude zero. Keep every bar in its full colour (never fade or recolour the non-significant ones), drop only their whiskers, and write "shown only where they exclude zero" in the caption. Mention once that this departs from Tufte, because it hides uncertainty exactly where it is largest.
+- Draw error bars thin and black (about 0.25 pt). Grey is too faint. The bar's own colour disappears where the whisker overlaps the bar, and pale fills vanish against white.
 - Preserve pairing and repeated-measure structure.
+  - For a difference of two correlations on the same people (for example Δr between two text sources), use a paired bootstrap over participants: resample people, recompute both correlations, take the difference. Report the SE (the SD of the resampled differences) and the percentile CI. Outcomes with different N get different widths. Zou's (2007) CI for dependent overlapping correlations is the analytic alternative.
 - State transformations, normalization and aggregation.
 - Start quantitative bar-chart axes at zero.
 - Do not change scales or omit observations to exaggerate a result.
@@ -129,7 +140,12 @@ Follow the colour guidance in Chapter 8: https://socviz.co/refineplots.html
 
 For papers:
 - Keep the detail needed to evaluate the result.
-- Explain samples, transformations and intervals in the caption. No in-image title: the caption goes in the manuscript.
+- Explain samples, transformations and intervals in the caption. No in-image title: the caption goes in the manuscript. A caption should cover:
+  - what the plotted quantity is, and what positive or higher values mean
+  - what the rows, columns and colours are
+  - N per panel or column, when it differs
+  - any aggregation (for example "averaged over trials")
+  - how intervals were made (what was resampled, how many resamples) and any rule about which ones are shown
 - Check readability at the intended publication size. See `venue_specs.md` for width and font size.
 
 For presentations (see presentify's `slide_specs.md`):
@@ -168,7 +184,7 @@ Provide the requested figure or code. Briefly explain consequential design choic
 - **Theme:** start from `theme_classic()`, then:
   - `panel_grid_minor=element_blank()`
   - `panel_grid_major_x=element_blank()` for vertical-category plots
-  - `strip_background=element_blank()`, with the strip text centred (the default `ha="center"`, so don't override it)
+  - `strip_background=element_rect(fill="#f5f5f5", color="none")`, with the strip text centred (the default `ha="center"`, so don't override it)
   - `legend_position="none"` when labelling directly
   - keep `axis_ticks` on numeric axes. On a categorical axis whose labels sit right at each group, ticks are optional.
 - **Direct labels:**
@@ -176,9 +192,17 @@ Provide the requested figure or code. Briefly explain consequential design choic
   - Expand the x scale so labels aren't clipped.
 - **Vertical grouped bars:** `geom_col(position=position_dodge(width=w), width=w, color="white", size=0.15, alpha=0.9)`. The thin white outline keeps neighbouring bars apart. Add a thin `geom_hline(yintercept=0, size=0.4)` when values can go below zero.
 - **Bold section strips:** `strip_text=element_text(weight="bold")`. In a narrow figure, check that the bold title still fits, and drop half a point if it is clipped.
-- **Intervals on bars:** `geom_errorbar(position=<the same dodge>, width=0.25)`, only when every series has one.
+- **Intervals on bars:** `geom_errorbar(position=<the same dodge>, width=0.25, size=0.25, color="black")`, only when every series has one.
+  - To hide some of them (for example, intervals that cross zero, when the user asks), set those rows' `ymin`/`ymax` to NaN and pass `na_rm=True`. Don't subset the layer's data: fewer groups per position shifts the remaining whiskers off their bars.
 - **Reference condition as the first bar:** put it first in the fill factor's categories and give it `#B5B5B5` in `scale_fill_manual`.
-- **Labels on every facet:** plotnine (like ggplot2's `facet_grid`) labels only the outer panel's y axis. Pin the scale with `scale_y_continuous(limits=..., breaks=...)`, draw the figure with `plot.draw()`, then on every other panel's matplotlib axes call `tick_params(axis="y", left=True, labelleft=True, ...)` with the first panel's tick length, width, font size and colour, and save with `figure.savefig(...)`. Widen `panel_spacing_x` (a fraction of the figure width, about 0.04–0.07) to make room. In R, `ggh4x::facet_grid2(axes = "y")` or `lemon::facet_rep_grid()` do this directly.
+- **Shared axis drawn once:** `facet_grid(rows=..., cols=..., scales="free_x", space="free_x")` shares y by default, and already puts tick labels only on the outer panels. Then:
+  - theme: `axis_line_x=element_line(size=0.4)`, `axis_line_y=element_blank()`, `axis_ticks_major_x=element_line(size=0.4)`, `axis_ticks_major_y=element_blank()`. x ticks then appear only under the bottom row.
+  - y-axis line on the left column only: `geom_vline(aes(xintercept="edge"), data=left)`, where `left` is a one-row data frame holding the left column's facet value (as the same categorical) and `edge=-np.inf`.
+  - Map the intercept. A constant `xintercept=`/`yintercept=` ignores the layer's facet columns and draws the line in every panel.
+  - `scale_y_continuous(breaks=np.round(np.arange(-1, 1.01, 0.1), 1))` gives a break every 0.1. Breaks outside the data are dropped.
+  - plotnine 0.15 has no `switch="y"`, so row strips stay on the right. Moving them left means adding them with matplotlib after `plot.draw()`, so ask first.
+- **Mapping an extra discrete aesthetic** (for example `alpha`) to dodged bars changes their order unless you set `group=` explicitly.
+- **Labels on every facet** (only for panels read separately): plotnine (like ggplot2's `facet_grid`) labels only the outer panel's y axis. Pin the scale with `scale_y_continuous(limits=..., breaks=...)`, draw the figure with `plot.draw()`, then on every other panel's matplotlib axes call `tick_params(axis="y", left=True, labelleft=True, ...)` with the first panel's tick length, width, font size and colour, and save with `figure.savefig(...)`. Widen `panel_spacing_x` (a fraction of the figure width, about 0.04–0.07) to make room. In R, `ggh4x::facet_grid2(axes = "y")` or `lemon::facet_rep_grid()` do this directly.
 - **Legend below the panels:** `theme(legend_position="bottom")` with `guides(fill=guide_legend(nrow=1))`.
 - **Means on an arbitrary scale:** `geom_pointrange` is cleaner than `geom_bar` + `geom_errorbar`.
 - **Sorting:** in plotnine, use `pd.Categorical(..., categories=order, ordered=True)`. In R, use `forcats::fct_reorder()`.

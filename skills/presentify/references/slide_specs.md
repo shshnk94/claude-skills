@@ -23,7 +23,8 @@ Text must be readable from the back of the room. These sizes are at print size:
 - A category keeps one colour across the paper and every slide. Don't recolour a series per slide: if blue means one model on one slide, it can't mean another model on the next. Projectors wash out pale colours, so if a paper colour is very light, use a deeper member of the same palette for that category everywhere (see `figures.md`).
 - If the figure has no paper version yet, pick colours with the colour rules in `figures.md` and check them with `check_palette.py`.
 - Remove gridlines, or keep only very light major ones if the audience needs to read values. Remove the panel border.
-- Show CIs or error bars when the paper version does, and give the values in the speaker notes. If shown, show them on every series (see "Show uncertainty consistently" in `figures.md`) and make them light (alpha ~0.25 ribbons) so the means stand out.
+- Show CIs or error bars when the paper version does, and give the values in the speaker notes. If shown, show them on every series (see "Show uncertainty consistently" in `figures.md`) and make them light (alpha ~0.25 ribbons) so the means stand out. Keep the paper's rule about which intervals are shown: if the paper shows CIs only where they exclude zero, the slide does too, and the speaker notes say so.
+- A dense faceted grid (for example 2×2 with 7 bars per group) gets crowded at 12.3 × 5.4 in. Consider one slide per row, with the same fixed y-limits and breaks on every slide so they stay comparable.
 - Projectors wash out pale colours. Avoid yellow (`#F0E442`) and light pastels for anything important.
 
 ## Code cues
