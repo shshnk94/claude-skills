@@ -25,6 +25,7 @@
 - Use descriptive names (`average_response_time`, not `art`). Keep functions short and single-purpose.
 - Choose a less readable approach for speed only when it matters, and mention it in one sentence.
 - Match the existing style of the project.
+- Don't hard-code special cases that work around a messy data or results layout (skip-lists of folders, trial filters, renumbering maps). Fix the files so they look as the pipeline would have written them, ask before moving data, and keep the code free of the workaround.
 
 ## Comments and docstrings
 - Docstrings: yes, but simple, one or two plain sentences.
