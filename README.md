@@ -27,7 +27,7 @@ presentify imports publishify's `scripts/table_format.py`, so install both.
 
 ## Install on a machine
 ```bash
-git clone https://github.com/<user>/claude-skills ~/claude-skills
+git clone https://github.com/shshnk94/claude-skills ~/claude-skills
 ~/claude-skills/install.sh
 ```
 `install.sh` symlinks `skills/*` into `~/.claude/skills/` and `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`. If a real file or folder is already in the way, it is renamed to `*.bak-YYYYMMDD`, not deleted. Re-running the script is harmless.
