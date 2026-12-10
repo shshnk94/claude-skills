@@ -27,6 +27,8 @@ Use the examples below as design precedents, not templates to copy blindly. Appl
    - Keep short, outward tick marks on axes that have a numeric scale, unless faint gridlines already carry that scale.
    - Use enough breaks to read values off: on a correlation-type scale, a break every 0.1 (the default of 0.2 is too coarse).
    - Keep axis titles short ("Δr vs. most-recent 200 words") and put the full definition in the caption.
+   - Leave breathing room between each axis title and its tick labels, about 6–8 pt. The defaults sit them too close at print size.
+   - Keep lines thin at print size: about 0.8 pt for the main series and 0.6 pt for reference lines. Thick lines look heavy and blur where they cross.
    - Centre facet (strip) titles and give strips a very light grey fill (`#f5f5f5`, no border), never darker than `#ebebeb`. The fill groups each title with its panels and barely registers. Split long row-strip labels over two lines so they fit when rotated. Make top-level strip titles that act as section headers bold (for example "Big Five" | "Mental health"). With many small panels (more than about 6), keep them plain: bolding every panel is noise.
    - Draw reference lines that span a whole panel (chance level, a threshold, a mean in a histogram) in mid-grey (`#8C8C8C`), dashed. Never black: black outranks the data. Keep any zero line thin, and draw it only where values can cross zero.
    - **Facet axes:** when panels share a scale, show it once.
@@ -187,6 +189,8 @@ Provide the requested figure or code. Briefly explain consequential design choic
   - `strip_background=element_rect(fill="#f5f5f5", color="none")`, with the strip text centred (the default `ha="center"`, so don't override it)
   - `legend_position="none"` when labelling directly
   - keep `axis_ticks` on numeric axes. On a categorical axis whose labels sit right at each group, ticks are optional.
+  - axis-title spacing: `axis_title_x=element_text(margin={"t": 8, "units": "pt"})`, `axis_title_y=element_text(margin={"r": 8, "units": "pt"})`. In ggplot2: `axis.title.x = element_text(margin = margin(t = 8))`, `axis.title.y = element_text(margin = margin(r = 8))`.
+- **Line widths:** plotnine multiplies a line's `size` by √π ≈ 1.77 to get points, so `size=0.8` draws about 1.4 pt. Use about `size=0.45` for the main series and `0.35` for reference lines. In ggplot2, `linewidth` is in mm (1 mm ≈ 2.85 pt), so use about `0.3` and `0.2`.
 - **Direct labels:**
   - Add a `geom_text` with `data=` filtered to the last x per series, plus `ha="left"` and some nudge. In R, `ggrepel::geom_text_repel()` is helpful if it's installed.
   - Expand the x scale so labels aren't clipped.
